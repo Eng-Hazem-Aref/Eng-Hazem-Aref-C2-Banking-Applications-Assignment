@@ -6,6 +6,7 @@ decimal deposit = 0.00m;
 decimal dailyLimit = 10000.00m;
 decimal dailyWithdrawn = 0.00m;
 decimal atmBalance = 7000.00m;
+decimal openingBalance = balance;
 for (int i = 3; i > 0; i--)
 {
     Console.Write("Enter PIN: ");
@@ -127,4 +128,22 @@ while (isTrue)
     {
         Console.WriteLine("Wrong Choice . Please Try Again.");
     }
+}
+Console.WriteLine("==== SESSION SUMMARY ====");
+Console.WriteLine($"Opening balance : {openingBalance}");
+Console.WriteLine($"Total withdrawn : {dailyWithdrawn}");
+Console.WriteLine($"Total deposited : {deposit}");
+Console.WriteLine($"Final balance   : {balance}");
+if(balance < openingBalance)
+{
+    Console.WriteLine($"Balance status  : Decreased");
+
+}
+else if(balance > openingBalance)
+{
+    Console.WriteLine($"Balance status  : Increased");
+}
+else
+{
+    Console.WriteLine($"Balance status  : Unchanged");
 }
